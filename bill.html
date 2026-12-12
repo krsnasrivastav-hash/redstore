@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice Bill</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+
+.invoice-box{
+    max-width:800px;
+    margin:auto;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    color:#ff523b;
+}
+
+.company{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.info{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table th{
+    background:#ff523b;
+    color:white;
+    padding:10px;
+}
+
+table td{
+    padding:10px;
+    border:1px solid #ddd;
+}
+
+.total{
+    text-align:right;
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.btn{
+    display:block;
+    width:200px;
+    margin:30px auto;
+    padding:12px;
+    background:#ff523b;
+    color:white;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+@media print{
+    .btn{
+        display:none;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="invoice-box">
+
+```
+<h1>REDSTORE INVOICE</h1>
+
+<div class="company">
+    <p><strong>RedStore E-Commerce</strong></p>
+    <p>Email: support@redstore.com</p>
+    <p>Date: <span id="date"></span></p>
+</div>
+
+<div class="info">
+    <div>
+        <strong>Customer:</strong><br>
+        Krishna
+    </div>
+
+    <div>
+        <strong>Invoice No:</strong><br>
+        RS1001
+    </div>
+</div>
+
+<table id="bill-table">
+    <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Price</th>
+    </tr>
+</table>
+
+<div class="total" id="bill-total">
+    Total Amount: $0.00
+</div>
+
+<button class="btn" onclick="window.print()">
+    Print Bill
+</button>
+```
+
+</div>
+
+<script src="cart.js"></script>
+<script>
+document.getElementById("date").innerHTML =
+new Date().toLocaleDateString();
+</script>
+
+</body>
+</html>
